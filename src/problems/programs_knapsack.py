@@ -9,6 +9,7 @@ from ortools.algorithms.python import knapsack_solver
 from ortools.linear_solver import pywraplp
 from .problem import Problem
 from common import LAMBDA_MAX_VALUE
+from code_paths import run_with_code_path
 
 # Scaling factor to convert floating points to integers
 SCALE_FACTOR = 100000
@@ -538,9 +539,15 @@ class KnapsackProblem(Problem):
         values = args_dict["values"]
         weights = args_dict["weights"]
         capacity = args_dict["capacity"]
-        heuristic_value, code_path_num, packed_values, packed_weights, total_weight, packed_items = (
-            greedy_knapsack(values, weights, capacity)
-        )
+        if self.problem_config.get("automatic_code_paths", False):
+            result, code_path_num = run_with_code_path(
+                greedy_knapsack, values, weights, capacity
+            )
+            heuristic_value, _, packed_values, packed_weights, total_weight, packed_items = result
+        else:
+            heuristic_value, code_path_num, packed_values, packed_weights, total_weight, packed_items = (
+                greedy_knapsack(values, weights, capacity)
+            )
 
         # Construct all_vars for heuristic solution
         all_vars = {}
