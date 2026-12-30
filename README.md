@@ -105,6 +105,9 @@ echo 'conda activate metaease' >> ~/.bashrc
 
 # Instructions to run the code
 
+For opt-in execution-trace identifiers for Python heuristics, including the
+knapsack integration, see [Automatic Python code paths](AUTOMATIC_CODE_PATHS.md).
+
 To run the code, you can use the following command:
 ```bash
 cd src # This is important to run the code from the src directory
